@@ -7,19 +7,19 @@ const steps = [
     id: 1,
     title: 'Schedule',
     description: 'Pick a 1-hour window that fits your life.',
-    image: 'https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&q=80&w=800', // Man holding phone/app
+    image: 'https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&q=80&w=800', // Dark sleek phone 
   },
   {
     id: 2,
     title: 'The Bag-it Rule',
     description: "No counting needed. Just put your clothes in a bag; we'll do the rest.",
-    image: 'https://images.unsplash.com/photo-1582735689369-acf8ae46cb83?auto=format&fit=crop&q=80&w=800', // Laundry bag/basket
+    image: 'https://images.unsplash.com/photo-1626806787426-5910811b6325?auto=format&fit=crop&q=80&w=800', // Blue washing machine/laundry aesthetic
   },
   {
     id: 3,
     title: 'Fresh Return',
     description: 'Delivered to your door, perfectly folded, within 24 hours.',
-    image: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&q=80&w=800', // Neatly folded shirts (blue/grey tones)
+    image: 'https://images.unsplash.com/photo-1573883430060-14eb5ca76029?auto=format&fit=crop&q=80&w=800', // Neatly folded blue garments
   },
 ];
 
