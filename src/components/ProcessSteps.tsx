@@ -13,13 +13,13 @@ const steps = [
     id: 2,
     title: 'The Bag-it Rule',
     description: "No counting needed. Just put your clothes in a bag; we'll do the rest.",
-    image: 'https://images.unsplash.com/photo-1626806787426-5910811b6325?auto=format&fit=crop&q=80&w=800', // Blue washing machine/laundry aesthetic
+    image: '/bag_it_rule.png',
   },
   {
     id: 3,
     title: 'Fresh Return',
     description: 'Delivered to your door, perfectly folded, within 24 hours.',
-    image: 'https://images.unsplash.com/photo-1573883430060-14eb5ca76029?auto=format&fit=crop&q=80&w=800', // Neatly folded blue garments
+    image: '/fresh_return.png',
   },
 ];
 
@@ -48,11 +48,10 @@ export default function ProcessSteps() {
             >
               {/* Image Background */}
               <div className="absolute top-0 right-0 bottom-0 w-[75%] md:w-[65%] z-0 overflow-hidden rounded-r-[2.5rem]">
-                <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/60 to-transparent z-10" />
                 <img
                   src={step.image}
                   alt={step.title}
-                  className="w-full h-full object-cover object-right opacity-60 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700"
+                  className="w-full h-full object-cover object-right opacity-100 group-hover:scale-105 transition-all duration-700"
                 />
               </div>
 
