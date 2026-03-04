@@ -46,7 +46,7 @@ export default function WhyUs() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1, duration: 0.5 }}
-              className="relative overflow-hidden bg-slate-900 rounded-[2.5rem] p-8 md:p-10 min-h-[300px] flex flex-col group hover:shadow-2xl hover:shadow-[#0044FF]/10 transition-shadow"
+              className="relative overflow-hidden bg-[#F8FAFC] border border-slate-100 rounded-[2.5rem] p-8 md:p-10 min-h-[300px] flex flex-col group hover:shadow-2xl hover:shadow-[#0044FF]/10 transition-shadow"
             >
               {/* Image Background Element Container */}
               <div className="absolute top-0 right-0 bottom-0 w-[55%] md:w-[45%] z-0 overflow-hidden rounded-r-[2.5rem]">
@@ -58,16 +58,16 @@ export default function WhyUs() {
               </div>
 
               {/* Text / Overlay Container (restricted width to preserve horizontal layout) */}
-              <div className="relative z-10 flex flex-col h-full justify-between w-[55%] md:w-[60%]">
+              <div className="relative z-10 flex flex-col h-full justify-between w-[65%] md:w-[70%]">
                 <div>
-                  <ArrowRight className="w-6 h-6 text-slate-400 group-hover:text-white group-hover:translate-x-2 transition-all duration-300" />
+                  <ArrowRight className="w-6 h-6 text-[#0044FF] group-hover:translate-x-2 transition-all duration-300" />
                 </div>
 
                 <div className="mt-auto pt-16">
-                  <h3 className="text-2xl font-bold text-white mb-3 tracking-tight pr-2">
+                  <h3 className="text-2xl font-bold text-slate-900 mb-2 tracking-tight pr-2 drop-shadow-sm">
                     {feature.title}
                   </h3>
-                  <p className="text-slate-400 font-medium leading-relaxed text-sm pr-4">
+                  <p className="text-slate-700 font-medium leading-relaxed text-sm pr-4 drop-shadow-sm">
                     {feature.description}
                   </p>
                 </div>

@@ -44,7 +44,7 @@ export default function ProcessSteps() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.2, duration: 0.5 }}
-              className="relative overflow-hidden bg-slate-900 rounded-[2.5rem] p-8 md:p-10 min-h-[380px] flex flex-col group hover:shadow-2xl hover:shadow-[#0044FF]/10 transition-shadow"
+              className="relative overflow-hidden bg-[#F8FAFC] border border-slate-100 rounded-[2.5rem] p-8 md:p-10 min-h-[380px] flex flex-col group hover:shadow-2xl hover:shadow-[#0044FF]/10 transition-shadow"
             >
               {/* Image Background */}
               <div className="absolute top-0 right-0 bottom-0 w-[75%] md:w-[65%] z-0 overflow-hidden rounded-r-[2.5rem]">
@@ -58,14 +58,14 @@ export default function ProcessSteps() {
               {/* Content Overlay */}
               <div className="relative z-10 flex flex-col h-full justify-between">
                 <div>
-                  <ArrowRight className="w-6 h-6 text-slate-400 group-hover:text-white group-hover:translate-x-2 transition-all duration-300" />
+                  <ArrowRight className="w-6 h-6 text-[#0044FF] group-hover:translate-x-2 transition-all duration-300" />
                 </div>
 
                 <div className="mt-auto pt-20">
-                  <h3 className="text-3xl font-bold text-white mb-3 tracking-tight pr-4">
+                  <h3 className="text-3xl font-bold text-slate-900 mb-3 tracking-tight pr-4 drop-shadow-sm">
                     {step.title}
                   </h3>
-                  <p className="text-slate-400 font-medium leading-relaxed max-w-[220px]">
+                  <p className="text-slate-700 font-medium leading-relaxed max-w-[220px] drop-shadow-sm">
                     {step.description}
                   </p>
                 </div>
