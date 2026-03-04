@@ -1,5 +1,5 @@
 import React from 'react';
-import { CalendarClock, ShoppingBag, Truck } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
 
 const steps = [
@@ -7,25 +7,19 @@ const steps = [
     id: 1,
     title: 'Schedule',
     description: 'Pick a 1-hour window that fits your life.',
-    icon: CalendarClock,
-    color: 'text-[#0044FF]',
-    bg: 'bg-[#E6F0FF]',
+    image: 'https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&q=80&w=800',
   },
   {
     id: 2,
     title: 'The Bag-it Rule',
     description: "No counting needed. Just put your clothes in a bag; we'll do the rest.",
-    icon: ShoppingBag,
-    color: 'text-emerald-600',
-    bg: 'bg-[#CDE5D2]',
+    image: 'https://images.unsplash.com/photo-1582735689369-acf8ae46cb83?auto=format&fit=crop&q=80&w=800',
   },
   {
     id: 3,
     title: 'Fresh Return',
     description: 'Delivered to your door, perfectly folded, within 24 hours.',
-    icon: Truck,
-    color: 'text-emerald-700',
-    bg: 'bg-[#EAF5E9]',
+    image: 'https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?auto=format&fit=crop&q=80&w=800',
   },
 ];
 
@@ -42,10 +36,7 @@ export default function ProcessSteps() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
-          {/* Connecting Line */}
-          <div className="hidden md:block absolute top-12 left-1/6 right-1/6 h-0.5 bg-slate-100 -z-10" />
-
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {steps.map((step, index) => (
             <motion.div
               key={step.id}
@@ -53,20 +44,33 @@ export default function ProcessSteps() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.2, duration: 0.5 }}
-              className="relative flex flex-col items-center text-center group"
+              className="relative overflow-hidden bg-slate-900 rounded-[2.5rem] p-8 md:p-10 min-h-[380px] flex flex-col group hover:shadow-2xl hover:shadow-[#0044FF]/10 transition-shadow"
             >
-              <div className={`w-24 h-24 rounded-[32px] ${step.bg} flex items-center justify-center mb-6 shadow-sm border border-slate-100 group-hover:scale-110 transition-transform duration-300`}>
-                <step.icon className={`w-10 h-10 ${step.color}`} strokeWidth={1.5} />
-              </div>
-              
-              <div className="absolute top-0 right-1/4 -mt-4 -mr-4 w-8 h-8 rounded-full bg-white border-2 border-slate-100 flex items-center justify-center text-sm font-bold text-slate-400 z-10 shadow-sm">
-                {step.id}
+              {/* Image Background */}
+              <div className="absolute top-0 right-0 bottom-0 w-[75%] md:w-[65%] z-0 overflow-hidden rounded-r-[2.5rem]">
+                <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/60 to-transparent z-10" />
+                <img
+                  src={step.image}
+                  alt={step.title}
+                  className="w-full h-full object-cover object-right opacity-60 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700"
+                />
               </div>
 
-              <h3 className="text-xl font-bold text-slate-900 mb-3">{step.title}</h3>
-              <p className="text-slate-500 leading-relaxed max-w-xs">
-                {step.description}
-              </p>
+              {/* Content Overlay */}
+              <div className="relative z-10 flex flex-col h-full justify-between">
+                <div>
+                  <ArrowRight className="w-6 h-6 text-slate-400 group-hover:text-white group-hover:translate-x-2 transition-all duration-300" />
+                </div>
+
+                <div className="mt-auto pt-20">
+                  <h3 className="text-3xl font-bold text-white mb-3 tracking-tight pr-4">
+                    {step.title}
+                  </h3>
+                  <p className="text-slate-400 font-medium leading-relaxed max-w-[220px]">
+                    {step.description}
+                  </p>
+                </div>
+              </div>
             </motion.div>
           ))}
         </div>
