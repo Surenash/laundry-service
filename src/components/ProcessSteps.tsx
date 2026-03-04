@@ -47,25 +47,25 @@ export default function ProcessSteps() {
               className="relative overflow-hidden bg-[#F8FAFC] border border-slate-100 rounded-[2.5rem] p-8 md:p-10 min-h-[380px] flex flex-col group hover:shadow-2xl hover:shadow-[#0044FF]/10 transition-shadow"
             >
               {/* Image Background */}
-              <div className="absolute top-0 right-0 bottom-0 w-[75%] md:w-[65%] z-0 overflow-hidden rounded-r-[2.5rem]">
+              <div className="absolute top-0 right-0 bottom-0 w-[45%] z-0 overflow-hidden rounded-r-[2.5rem]">
                 <img
                   src={step.image}
                   alt={step.title}
-                  className="w-full h-full object-cover object-right opacity-100 group-hover:scale-105 transition-all duration-700"
+                  className="w-full h-full object-cover object-center opacity-100 group-hover:scale-105 transition-all duration-700"
                 />
               </div>
 
               {/* Content Overlay */}
-              <div className="relative z-10 flex flex-col h-full justify-between">
+              <div className="relative z-10 flex flex-col h-full justify-between w-[55%] pr-4 md:pr-6">
                 <div>
                   <ArrowRight className="w-6 h-6 text-[#0044FF] group-hover:translate-x-2 transition-all duration-300" />
                 </div>
 
                 <div className="mt-auto pt-20">
-                  <h3 className="text-3xl font-bold text-slate-900 mb-3 tracking-tight pr-4 drop-shadow-sm">
+                  <h3 className="text-2xl md:text-3xl font-bold text-slate-900 mb-3 tracking-tight drop-shadow-sm">
                     {step.title}
                   </h3>
-                  <p className="text-slate-700 font-medium leading-relaxed max-w-[220px] drop-shadow-sm">
+                  <p className="text-slate-700 font-medium leading-relaxed drop-shadow-sm text-sm">
                     {step.description}
                   </p>
                 </div>
