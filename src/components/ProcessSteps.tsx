@@ -7,7 +7,7 @@ const steps = [
     id: 1,
     title: 'Schedule',
     description: 'Pick a 1-hour window that fits your life.',
-    image: 'https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&q=80&w=800', // Dark sleek phone 
+    image: '/schedule_app.png',
   },
   {
     id: 2,
