@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { motion } from 'motion/react';
 
 const WhatsAppIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" className={className} fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -25,7 +26,12 @@ export default function Header({ onBook }: Props) {
   }, []);
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'py-4' : 'py-6'}`}>
+    <motion.header
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.5, ease: 'easeOut' }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'py-4' : 'py-6'}`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative flex items-center justify-between">
           {/* Logo */}
@@ -46,11 +52,11 @@ export default function Header({ onBook }: Props) {
               } rounded-full px-8 py-3`}
             >
               <ul className="flex space-x-8 text-sm font-semibold">
-                <li><Link to="/" className={`transition-colors ${isCommercial && !isScrolled ? 'hover:text-blue-300' : 'hover:text-[#0044FF]'}`}>Home</Link></li>
-                <li><Link to="/about" className={`transition-colors ${isCommercial && !isScrolled ? 'hover:text-blue-300' : 'hover:text-[#0044FF]'}`}>About</Link></li>
-                <li><Link to="/prices" className={`transition-colors ${isCommercial && !isScrolled ? 'hover:text-blue-300' : 'hover:text-[#0044FF]'}`}>Prices</Link></li>
-                <li><Link to="/services" className={`transition-colors ${isCommercial && !isScrolled ? 'hover:text-blue-300' : 'hover:text-[#0044FF]'}`}>Services</Link></li>
-                <li><Link to="/contact" className={`transition-colors ${isCommercial && !isScrolled ? 'hover:text-blue-300' : 'hover:text-[#0044FF]'}`}>Contact</Link></li>
+                <motion.li whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}><Link to="/" className={`transition-colors ${isCommercial && !isScrolled ? 'hover:text-blue-300' : 'hover:text-[#0044FF]'}`}>Home</Link></motion.li>
+                <motion.li whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}><Link to="/about" className={`transition-colors ${isCommercial && !isScrolled ? 'hover:text-blue-300' : 'hover:text-[#0044FF]'}`}>About</Link></motion.li>
+                <motion.li whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}><Link to="/prices" className={`transition-colors ${isCommercial && !isScrolled ? 'hover:text-blue-300' : 'hover:text-[#0044FF]'}`}>Prices</Link></motion.li>
+                <motion.li whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}><Link to="/services" className={`transition-colors ${isCommercial && !isScrolled ? 'hover:text-blue-300' : 'hover:text-[#0044FF]'}`}>Services</Link></motion.li>
+                <motion.li whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}><Link to="/contact" className={`transition-colors ${isCommercial && !isScrolled ? 'hover:text-blue-300' : 'hover:text-[#0044FF]'}`}>Contact</Link></motion.li>
               </ul>
             </nav>
           </div>
@@ -75,6 +81,6 @@ export default function Header({ onBook }: Props) {
           </div>
         </div>
       </div>
-    </header>
+    </motion.header>
   );
 }

@@ -28,7 +28,6 @@ export default function Hero({ onCheck }: Props) {
         loop
         playsInline
         className="absolute z-0 w-full h-full object-contain left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 scale-[0.85]"
-        poster="https://images.unsplash.com/photo-1582735689369-4fe89db7114c?q=80&w=2070&auto=format&fit=crop"
       >
         {/* Using local white.mp4 background video */}
         <source
@@ -42,19 +41,34 @@ export default function Hero({ onCheck }: Props) {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.6, staggerChildren: 0.2 }}
           className="w-full"
         >
-          <h1 className="text-5xl md:text-7xl font-bold text-slate-800 mb-6 tracking-tight leading-tight drop-shadow-sm">
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="text-5xl md:text-7xl font-bold text-slate-800 mb-6 tracking-tight leading-tight drop-shadow-sm"
+          >
             Laundry day is now a <br className="hidden md:block" />
             <span className="text-[#0044FF]">60-second task.</span>
-          </h1>
-          <p className="text-lg md:text-xl text-slate-700 mb-10 max-w-2xl mx-auto font-medium drop-shadow-sm">
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="text-lg md:text-xl text-slate-700 mb-10 max-w-2xl mx-auto font-medium drop-shadow-sm"
+          >
             Premium wash, fold, and dry cleaning delivered to your door.
-          </p>
+          </motion.p>
 
           {/* Search Bar Component */}
-          <div className="bg-white/60 backdrop-blur-md p-2 rounded-2xl md:rounded-full flex flex-col md:flex-row items-center max-w-2xl mx-auto border border-slate-200 shadow-xl">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="bg-white/60 backdrop-blur-md p-2 rounded-2xl md:rounded-full flex flex-col md:flex-row items-center max-w-2xl mx-auto border border-slate-200 shadow-xl"
+          >
             <div className="flex items-center w-full px-4 py-3 md:py-0">
               <MapPin className="text-[#0044FF] w-6 h-6 mr-3 shrink-0" />
               <input
@@ -65,14 +79,16 @@ export default function Hero({ onCheck }: Props) {
                 onChange={(e) => setPostcode(e.target.value)}
               />
             </div>
-            <button
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               onClick={() => onCheck && onCheck(postcode)}
               className="w-full md:w-auto mt-2 md:mt-0 bg-[#2563EB] hover:bg-blue-700 text-white px-8 py-4 rounded-xl md:rounded-full font-semibold text-lg transition-all flex items-center justify-center shrink-0 group shadow-md"
             >
               Check Availability
               <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </button>
-          </div>
+            </motion.button>
+          </motion.div>
 
           {/* Dynamic Tag */}
           <motion.div

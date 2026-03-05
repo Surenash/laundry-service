@@ -6,13 +6,7 @@ import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import BookingFlow from './components/BookingFlow';
 
-// Pages
-import Home from './pages/Home';
-import About from './pages/About';
-import Prices from './pages/Prices';
-import Services from './pages/Services';
-import Contact from './pages/Contact';
-import Commercial from './pages/Commercial';
+import AnimatedRoutes from './components/AnimatedRoutes';
 
 export default function App() {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
@@ -29,14 +23,7 @@ export default function App() {
         <Header onBook={() => openBooking()} />
 
         <main className="flex-grow pt-24 md:pt-32">
-          <Routes>
-            <Route path="/" element={<Home openBooking={openBooking} />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/prices" element={<Prices openBooking={openBooking} />} />
-            <Route path="/services" element={<Services openBooking={openBooking} />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/commercial" element={<Commercial openBooking={openBooking} />} />
-          </Routes>
+          <AnimatedRoutes openBooking={openBooking} />
         </main>
 
         <Footer />
